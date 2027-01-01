@@ -52,7 +52,8 @@ INTERNET = "android.permission.INTERNET"
 SHIPPED = {
     "android.permission.ACCESS_NETWORK_STATE",
     "android.permission.ACCESS_WIFI_STATE",
-    "android.permission.ACCESS_FINE_LOCATION",
+    # This fork: the tile menu's Uninstall row, which Android asks to confirm. Location is not asked for here.
+    "android.permission.REQUEST_DELETE_PACKAGES",
     "android.permission.WRITE_SECURE_SETTINGS",
     "yandex.tv.permission.ACCESS_TV_SOURCE",
     # Hisense's Launch Management lists only apps that request it (#3304); BootListing does nothing at boot.

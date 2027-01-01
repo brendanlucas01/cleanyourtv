@@ -86,6 +86,8 @@
     <string name="library_remove_shortcut">Retirer de l’accueil</string>
     <string name="library_open">Ouvrir</string>
     <string name="library_app_info">Infos sur l’application</string>
+    <string name="tile_uninstall">Désinstaller</string>
+    <string name="tile_disable">Désactiver</string>
     <string name="library_save_failed">Impossible d’enregistrer le raccourci</string>
     <string name="library_recent">Nouvelle · Ajouter à l’accueil</string>
     <string name="library_hint_add">Appuyer : ajouter à Accueil · Maintenir : options</string>
@@ -100,4 +102,10 @@
     <string name="clock_format_system">Système</string>
     <string name="clock_format_12">12 heures</string>
     <string name="clock_format_24">24 heures</string>
+    <string name="rows_continue">Reprendre la lecture sur %1$s</string>
+    <string name="rows_recommended">Recommandé sur %1$s</string>
+    <string name="rows_hint_continue">▾  Reprendre la lecture</string>
+    <string name="rows_hint_recommended">▾  Recommandé</string>
+    <string name="rows_minutes_left">Encore %1$d min</string>
+    <string name="rows_suggested">Suggestions pour vous</string>
 </resources>

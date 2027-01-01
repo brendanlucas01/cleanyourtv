@@ -114,6 +114,8 @@
     <string name="library_remove_shortcut">홈에서 삭제</string>
     <string name="library_open">열기</string>
     <string name="library_app_info">앱 정보</string>
+    <string name="tile_uninstall">앱 제거</string>
+    <string name="tile_disable">사용 중지</string>
     <string name="library_save_failed">바로가기를 저장할 수 없음</string>
     <string name="library_recent">새 앱 · 홈에 추가</string>
     <string name="library_hint_add">짧게 눌러 홈에 추가 · 길게 눌러 옵션 열기</string>
@@ -154,4 +156,10 @@
     <string name="clock_format_system">시스템</string>
     <string name="clock_format_12">12시간</string>
     <string name="clock_format_24">24시간</string>
+    <string name="rows_continue">%1$s에서 계속 시청하기</string>
+    <string name="rows_recommended">%1$s 추천 콘텐츠</string>
+    <string name="rows_hint_continue">▾  계속 시청하기</string>
+    <string name="rows_hint_recommended">▾  추천 콘텐츠</string>
+    <string name="rows_minutes_left">%1$d분 남음</string>
+    <string name="rows_suggested">맞춤 추천</string>
 </resources>

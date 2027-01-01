@@ -67,6 +67,8 @@
     <string name="library_remove_shortcut">Ukloni sa početnog ekrana</string>
     <string name="library_open">Otvori</string>
     <string name="library_app_info">Informacije o aplikaciji</string>
+    <string name="tile_uninstall">Deinstaliraj</string>
+    <string name="tile_disable">Onemogući</string>
     <string name="library_save_failed">Prečica nije sačuvana</string>
     <string name="library_recent">Novo · Dodaj na početni ekran</string>
     <string name="library_hint_add">Pritisni za početni ekran · Zadrži za opcije</string>
@@ -81,4 +83,10 @@
     <string name="clock_format_system">Sistem</string>
     <string name="clock_format_12">12-časovni</string>
     <string name="clock_format_24">24-časovni</string>
+    <string name="rows_continue">%1$s: nastavi gledanje</string>
+    <string name="rows_recommended">%1$s: preporučeno</string>
+    <string name="rows_hint_continue">▾  Nastavi gledanje</string>
+    <string name="rows_hint_recommended">▾  Preporučeno</string>
+    <string name="rows_minutes_left">Još %1$d min</string>
+    <string name="rows_suggested">Predlozi za vas</string>
 </resources>

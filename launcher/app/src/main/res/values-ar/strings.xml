@@ -114,6 +114,8 @@
     <string name="library_remove_shortcut">إزالة من الرئيسية</string>
     <string name="library_open">فتح</string>
     <string name="library_app_info">معلومات التطبيق</string>
+    <string name="tile_uninstall">إلغاء التثبيت</string>
+    <string name="tile_disable">تعطيل</string>
     <string name="library_save_failed">تعذر حفظ الاختصار</string>
     <string name="library_recent">جديد · إضافة إلى الرئيسية</string>
     <string name="library_hint_add">اضغط للإضافة للرئيسية · اضغط مطولاً للخيارات</string>
@@ -159,4 +161,10 @@
     <string name="clock_format_system">النظام</string>
     <string name="clock_format_12">12 ساعة</string>
     <string name="clock_format_24">24 ساعة</string>
+    <string name="rows_continue">متابعة المشاهدة على %1$s</string>
+    <string name="rows_recommended">موصى به على %1$s</string>
+    <string name="rows_hint_continue">▾  متابعة المشاهدة</string>
+    <string name="rows_hint_recommended">▾  موصى به</string>
+    <string name="rows_minutes_left">المتبقي: %1$d د</string>
+    <string name="rows_suggested">مقترح لك</string>
 </resources>

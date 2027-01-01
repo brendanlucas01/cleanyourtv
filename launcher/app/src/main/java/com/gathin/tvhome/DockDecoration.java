@@ -1,7 +1,12 @@
 package com.gathin.tvhome;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LightingColorFilter;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -34,6 +39,18 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
     private final boolean singleRow;
     /** dock_band_all: in a single row, the band runs behind every app instead of the dock apps only. */
     private final boolean bandAll;
+    /** scenic_home: the positions the folded or raised dock shows; a count of 0 draws the band as configured. */
+    private int windowFirst, windowCount;
+    /** scenic_home: the app outlined while its rows are open, or -1. */
+    private int outlined = -1;
+    private final Paint outline = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF outlineRect = new RectF();
+    /** scenic_home: a tiny copy of the wallpaper, stretched under the band so it reads as frosted glass. */
+    private Paint frost;
+    private Bitmap frostPicture;
+    private final Matrix frostPlace = new Matrix(), undo = new Matrix();
+    /** Raised over the rows, the screen behind is darkened, so the picture in the band is darkened with it. */
+    private final ColorFilter raised = new LightingColorFilter(0xFF6B6B6B, 0);
 
     /**
      * @param translucent the cinematic shelf's band: the artwork and the glow show through it.
@@ -59,6 +76,62 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
         edge.setStyle(Paint.Style.STROKE);
         edge.setStrokeWidth(density);
         edge.setColor(lightGlass ? 0x38FFFFFF : translucent ? 0x26FFFFFF : 0x1FFFFFFF);
+    }
+
+    /**
+     * scenic_home: which tiles the band sits behind, and which one is outlined.
+     *
+     * @param first  the first position shown.
+     * @param count  how many; 0 for the band as configured.
+     * @param marked the outlined position, or -1.
+     */
+    void show(int first, int count, int marked) {
+        windowFirst = first;
+        windowCount = count;
+        outlined = marked;
+    }
+
+    /** scenic_home: the picture seen through the band, or null for none. */
+    void setFrost(Bitmap picture) {
+        frostPicture = picture;
+        frost = null;
+        if (picture == null) return;
+        frost = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        frost.setShader(new BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+    }
+
+    private boolean inBand(int position) {
+        if (windowCount > 0) return position >= windowFirst && position < windowFirst + windowCount;
+        return bandAll || position < dockSize;
+    }
+
+    /** Draws the part of the picture that lies behind the band on screen, however the grid is scaled or shifted. */
+    private void drawFrost(Canvas c, RecyclerView parent, float radius) {
+        float x = 0, y = 0;
+        for (View view = parent; view.getParent() instanceof View; view = (View) view.getParent()) {
+            x += view.getLeft();
+            y += view.getTop();
+        }
+        View screen = parent.getRootView();
+        float scale = Math.max(screen.getWidth() / (float) frostPicture.getWidth(),
+                screen.getHeight() / (float) frostPicture.getHeight());
+        frostPlace.setScale(scale, scale);
+        frostPlace.postTranslate((screen.getWidth() - frostPicture.getWidth() * scale) / 2f - x,
+                (screen.getHeight() - frostPicture.getHeight() * scale) / 2f - y);
+        parent.getMatrix().invert(undo);
+        frostPlace.postConcat(undo);
+        frost.getShader().setLocalMatrix(frostPlace);
+        frost.setColorFilter(outlined >= 0 ? raised : null);   // an app is outlined only while the rows show
+        c.drawRoundRect(rect, radius, radius, frost);
+    }
+
+    private void drawOutline(Canvas c) {
+        outline.setStyle(Paint.Style.STROKE);
+        outline.setStrokeWidth(6 * density);
+        outline.setColor(0xFFFFFFFF);
+        float radius = AppAdapter.cornerRadius(Math.round(outlineRect.width()), density) + 7 * density;
+        outlineRect.inset(-7 * density, -7 * density);
+        c.drawRoundRect(outlineRect, radius, radius, outline);
     }
 
     /** Concentric corners: the band's radius is the tiles' radius plus the band's padding around them. */
@@ -90,10 +163,11 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
         if (!bandVisible) return;
         boolean any = false;
         int cardWidth = 0;
+        outlineRect.setEmpty();
         for (int i = 0; i < parent.getChildCount(); i++) {
             View child = parent.getChildAt(i);
             int pos = parent.getChildAdapterPosition(child);
-            if (pos < 0 || (!bandAll && pos >= dockSize)) continue;
+            if (pos < 0 || !inBand(pos)) continue;
             RecyclerView.ViewHolder vh = parent.getChildViewHolder(child);
             View card = vh instanceof AppAdapter.Holder ? ((AppAdapter.Holder) vh).card : child.findViewById(R.id.card);
             if (card == null) continue;
@@ -102,6 +176,7 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
             float r = l + card.getWidth();
             float b = t + card.getHeight();
             cardWidth = card.getWidth();
+            if (pos == outlined) outlineRect.set(l, t, r, b);
             if (!any) {
                 rect.set(l, t, r, b);
                 any = true;
@@ -146,7 +221,9 @@ public class DockDecoration extends RecyclerView.ItemDecoration {
             shaderTop = rect.top;
             shaderBottom = rect.bottom;
         }
+        if (frost != null) drawFrost(c, parent, radius);
         c.drawRoundRect(rect, radius, radius, band);
         c.drawRoundRect(rect, radius, radius, edge);
+        if (!outlineRect.isEmpty()) drawOutline(c);
     }
 }

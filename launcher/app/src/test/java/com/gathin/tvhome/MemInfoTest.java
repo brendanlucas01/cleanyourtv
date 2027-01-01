@@ -40,6 +40,11 @@ public class MemInfoTest {
                 MemInfo.usedOfTotalMb(Arrays.asList(
                         "MemTotal: 1048576 kB", "MemFree: 1048576 kB", "Cached: 1048576 kB")));
     }
+    @Test public void usedPercentIsRoundedAndCapped() {
+        assertEquals(71, MemInfo.usedPercent(new long[]{727, 1024}));
+        assertEquals(100, MemInfo.usedPercent(new long[]{2048, 1024}));
+        assertEquals(0, MemInfo.usedPercent(new long[]{0, 0}));
+    }
     @Test public void nullWithoutTotalOrAnyAvailableFigure() {
         assertNull(MemInfo.usedOfTotalMb(Collections.emptyList()));
         assertNull(MemInfo.usedOfTotalMb(Arrays.asList("MemTotal: 1048576 kB", "Buffers: 1024 kB")));

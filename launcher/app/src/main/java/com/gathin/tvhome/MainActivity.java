@@ -184,6 +184,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private TextView greeting;
     private View clockBlock;
     private View btnInputs;
+    /** show_ram_pill: the RAM in use; opens the Capacity Stats add-on's panel. */
+    private TextView btnRam;
+    private boolean showRamPill;
+    private static final String RAM_PANEL_PACKAGE = "com.lionlev.tv.capacity";
+    private static final String RAM_PANEL_ACTION = "com.lionlev.tv.capacity.PANEL";
     /** config show_inputs_pill: false keeps the Inputs pill hidden even when the TV has inputs. */
     private boolean showInputsPill = true;
     private TextView btnWifi;
@@ -464,6 +469,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // The pill follows the network callbacks and each return to Home; only the festive light follows the
             // signal level, so only it needs this minute's binder calls (about 7 ms on the UI thread).
             if (festive) updateWifiLabel();
+            updateRamPill();
             sky.update();
             wallpaperPlayer.update();
             handler.postDelayed(this, MINUTE_MS);
@@ -474,6 +480,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** clock_format, for the race panel's session times (the TextClocks take it in onCreate). */
     private String clockFormat = "system";
     private java.util.Map<Integer, String> homeHoldAppKeys = java.util.Collections.emptyMap();
+    /** scenic_home, or null: the resting clock and folded dock, and the rows under an app. */
+    private ScenicHome scenic;
+    private DockDecoration dockDecoration;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -712,8 +721,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             public void onChildViewDetachedFromWindow(@NonNull View v) {
             }
         });
-        if (dockRow) grid.addItemDecoration(new DockDecoration(COLUMNS, density, cinematic, cfg.alwaysShowNames, cfg.dockOpacity, cfg.dockGlass, cfg.dockEvenPadding, cfg.dockBand,
-                singleRow, cfg.dockBandAll));
+        if (dockRow) {
+            dockDecoration = new DockDecoration(COLUMNS, density, cinematic, cfg.alwaysShowNames, cfg.dockOpacity,
+                    cfg.dockGlass, cfg.dockEvenPadding, cfg.dockBand, singleRow, cfg.dockBandAll);
+            grid.addItemDecoration(dockDecoration);
+        }
         if (cfg.fadeRows) TopFade.attach(grid, 48 * density);
         // Reduced motion: the tiles are simply there, with no entrance (reloadApps skips it there too).
         if (animations && !reducedMotion) {
@@ -858,6 +870,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnInputs = findViewById(R.id.btnInputs);
         View btnSettings = findViewById(R.id.btnSettings);
         btnInputs.setOnClickListener(v -> showInputs());
+        btnRam = findViewById(R.id.btnRam);
+        showRamPill = getResources().getBoolean(R.bool.show_ram_pill) && !cfg.topMenu;
+        btnRam.setOnClickListener(v -> open(ramPanelIntent()));
         btnWifi.setOnClickListener(v -> openNetworkPill());
         btnVpn.setOnClickListener(v -> openVpnPill());
         btnWifi.setOnLongClickListener(v -> {
@@ -954,6 +969,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             return keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && v.getId() == rightButton;
         };
         btnInputs.setOnKeyListener(pillKeys);
+        btnRam.setOnKeyListener(pillKeys);
         btnWifi.setOnKeyListener(pillKeys);
         btnVpn.setOnKeyListener(pillKeys);
         btnSettings.setOnKeyListener(pillKeys);
@@ -961,7 +977,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         btnLibraryTop.setOnKeyListener(pillKeys);
         for (View button : topAppButtons) button.setOnKeyListener(pillKeys);
         if (advancedEffects) {
-            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
+            List<View> pills = new ArrayList<>(Arrays.asList(btnInputs, btnRam, btnWifi, btnVpn, btnReorder, btnLibraryTop, btnSettings));
             pills.addAll(topAppButtons);
             for (View button : pills) {
                 button.setOnFocusChangeListener((view, focused) -> view.animate()
@@ -970,6 +986,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             }
         }
         if (festive) applyFestiveSkin((TextView) btnInputs, (TextView) btnSettings);
+        setUpScenicHome();
 
         // Hide the glass when focus leaves the tiles.
         // Taken off in onDestroy: recreate() keeps the window, and a listener left on it held every earlier Home.
@@ -1106,6 +1123,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (openLibraryIfAsked(intent)) return;
         if (openInputsIfAsked(intent)) return;
         if (intent == null || !intent.hasCategory(Intent.CATEGORY_HOME)) return;
+        if (scenic != null) scenic.rest(true);
         if (gameDay != null && !stopped) gameDay.read();
         grid.scrollToPosition(0);
         lastFocused = 0;
@@ -1182,6 +1200,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         } else {
             updateWifiLabel();
             updateInputsButton();
+            updateRamPill();
             pillsShown = true;
         }
         if (showStats) startStats();
@@ -1225,6 +1244,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (settingsRecreationPending || !tilesReady || !hasWindowFocus() || isFinishing()
                 || !getIntent().getBooleanExtra(LauncherSettingsActivity.EXTRA_REORDER, false)) return;
         getIntent().removeExtra(LauncherSettingsActivity.EXTRA_REORDER);
+        if (scenic != null) scenic.wake();
         toggleReorder();
     }
 
@@ -1390,6 +1410,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         handler.removeCallbacks(clockCheck);
         stopped = true;
         tileRefresh.onStop();
+        if (scenic != null) scenic.rest(false);
         // With a key helper on, the process stays in the foreground: Android sends RUNNING_LOW once, often while
         // Home is still in front (which keeps everything), and calls onTrimMemory again only when the level
         // changes. Read the level now that Home is gone, so the tiles go even when the callback came too early.
@@ -1464,6 +1485,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             waitingForStorage = false;
         }
         wallpaperPlayer.close();
+        if (scenic != null) scenic.destroy();
         ConnectivityManager cm = getApplicationContext().getSystemService(ConnectivityManager.class);   // as registered
         TvInputManager tim = (TvInputManager) getSystemService(TV_INPUT_SERVICE);
         if (tim != null) tim.unregisterCallback(inputCallback);
@@ -1517,6 +1539,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (resumed && event.getKeyCode() >= 1000 && RemoteKeys.handle(this, event, homeAppKeys.get(event.getKeyCode()),
                 homeHoldAppKeys.get(event.getKeyCode()))) return true;
         if (handleSettingsKey(event)) return true;
+        if (scenic != null && scenic.handleKey(event)) {
+            onUserInteraction();   // the key never reaches super, which would have called it
+            return true;
+        }
         if (holdOk(event)) return true;
         if (tileMenuEnabled && !reordering && openPopup == null && cardPrompt == null
                 && event.getKeyCode() == KeyEvent.KEYCODE_MENU) {
@@ -1734,6 +1760,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** A tile's alpha: the carried tile stays bright; every other tile is dim while reordering, including after a
      * drop, until Back ends the mode. In edit-dock mode, dock tiles other than the chosen place are dimmed. */
     private float tileAlpha(int pos) {
+        if (scenic != null && scenic.hides(pos)) return 0f;
         if (movingKey != null) {
             return pos != RecyclerView.NO_POSITION && movingKey.equals(adapter.keyAt(pos)) ? 1f : 0.45f;
         }
@@ -1847,6 +1874,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        if (scenic != null && scenic.back()) return;
         // Home screen: Back goes nowhere, unless back_opens_clock is on.
         if (backOpensClock) startActivity(new Intent(this, ClockActivity.class));
     }
@@ -1888,6 +1916,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     public void onTileFocused(int position, View card) {
         lastFocused = position;
         lastFocusedKey = adapter.keyAt(position);
+        if (scenic != null) scenic.tileFocused(position);
         // Focus restored before the first layout (cold start): the tile has no size yet, and the glass
         // would be sized to 2*pad. Run again once the tile is laid out.
         if (card.getWidth() == 0) {
@@ -2534,7 +2563,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // One row: Up leaves for the top bar, Down has nowhere to go, and Left/Right walk the whole row,
             // stopping at its two ends (the default focus search scrolls the row to the next tile).
             if (keyCode == KeyEvent.KEYCODE_DPAD_UP) return false;
-            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) return true;
+            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                if (scenic != null && !reordering) scenic.openRows(position);
+                return true;
+            }
             boolean forward = rtlAppGrid ? keyCode == KeyEvent.KEYCODE_DPAD_LEFT : keyCode == KeyEvent.KEYCODE_DPAD_RIGHT;
             int last = adapter.focusablePosition(count - 1);
             if (forward && position >= last) {
@@ -2868,6 +2900,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     : getString(R.string.greeting_with_name, getString(res), greetingName));
             greeting.setTextColor(greetingColor);
         }
+        // Set whole, never append(): on Android 9 an append to an all-caps view leaves its capitalised copy behind,
+        // and measuring it throws.
+        if (scenic != null) greeting.setText(greeting.getText() + " " + ScenicRules.emoji(hour));
         if (shamsi) shamsiDate.setText(Shamsi.today(getResources()));
         if (lunar) lunarDate.setText(Lunar.today(getResources(), lunarOffset));
     }
@@ -3031,6 +3066,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     if (isDestroyed()) return;
                     updateWifiLabel();
                     updateInputsButton();
+                    updateRamPill();
                 });
                 return true;
             }
@@ -3119,7 +3155,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         if (wifiIconOnly) {
             btnWifi.setContentDescription(btnWifi.getText());
-            btnWifi.setText(null);
+            // scenic_home: a focused bubble keeps showing the name.
+            if (scenic == null || !btnWifi.isFocused()) btnWifi.setText(null);
         }
         if (festive && lamp != null) {
             if (online && flame == 0) flame = 3;   // online some other way (cellular, USB tethering)
@@ -3448,6 +3485,50 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             Toast.makeText(context, R.string.not_available, Toast.LENGTH_SHORT).show();
             return false;
         }
+    }
+
+    private static Intent ramPanelIntent() {
+        return new Intent(RAM_PANEL_ACTION).setPackage(RAM_PANEL_PACKAGE);
+    }
+
+    /** show_ram_pill: refreshes the RAM figure; the pill is gone where the add-on is not installed. */
+    private void updateRamPill() {
+        if (!showRamPill) return;
+        long[] usedOfTotal = getPackageManager().resolveActivity(ramPanelIntent(), 0) == null
+                ? null : memUsedOfTotalMb();
+        btnRam.setVisibility(usedOfTotal == null ? View.GONE : View.VISIBLE);
+        if (usedOfTotal == null) return;
+        String used = getString(R.string.ram_pill, MemInfo.usedPercent(usedOfTotal));
+        if (scenic != null) BubblePills.label(btnRam, used);
+        else btnRam.setText(used);
+    }
+
+    /** scenic_home, on a single-row dock only: see ScenicHome. */
+    private void setUpScenicHome() {
+        if (!Config.scenicHome(this) || !singleRow || dockDecoration == null) return;
+        wifiIconOnly = true;   // the network bubble keeps its name for when it has focus
+        scenic = new ScenicHome(this, grid, adapter, dockDecoration, wallpaperPlayer,
+                animations && !reducedMotion, new ScenicHome.Host() {
+                    @Override
+                    public void focusTile(int position) {
+                        MainActivity.this.focusTile(position);
+                    }
+
+                    @Override
+                    public int lastFocused() {
+                        return lastFocused;
+                    }
+
+                    @Override
+                    public boolean busy() {
+                        return reordering || openPopup != null || cardPrompt != null || appLibrary != null;
+                    }
+
+                    @Override
+                    public void open(Intent intent) {
+                        MainActivity.this.open(intent);
+                    }
+                });
     }
 
     private void open(Intent i) {
@@ -4005,6 +4086,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         // Some firmware has no App info page at all; a row that only toasts "can't open" helps nobody.
         Intent info = SystemSettings.appInfo(this, pkg);
         if (info != null) addSettingsMenuRow(rows, popup, R.string.library_app_info, () -> open(info));
+        addRemoveRow(rows, popup, pkg, info);
         panel.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
         popup.setWidth(Math.max((int) (200 * density), panel.getMeasuredWidth()));
         // Dock tiles sit near the bottom of the screen: open the menu above the tile when it would not fit below.
@@ -4023,6 +4105,26 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
         }
         rows.getChildAt(0).requestFocus();
+    }
+
+    /**
+     * The tile menu's last row: Uninstall for an app the owner added (Android asks to confirm), Disable for one built
+     * into the TV, which an ordinary app can't remove or disable itself, so it opens App info where the button is.
+     * Never offered for what the TV needs to work: Live TV, the Play Store, Play services and TV Settings.
+     */
+    private void addRemoveRow(LinearLayout rows, PopupWindow popup, String pkg, Intent appInfo) {
+        if (pkg.equals(liveTvPkg) || pkg.equals("com.android.vending") || pkg.equals("com.google.android.gms")
+                || pkg.equals("com.android.tv.settings")) return;
+        try {
+            if ((getPackageManager().getApplicationInfo(pkg, 0).flags & ApplicationInfo.FLAG_SYSTEM) == 0) {
+                addSettingsMenuRow(rows, popup, R.string.tile_uninstall,
+                        () -> open(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + pkg))));
+            } else if (appInfo != null) {
+                addSettingsMenuRow(rows, popup, R.string.tile_disable, () -> open(appInfo));
+            }
+        } catch (PackageManager.NameNotFoundException gone) {
+            // removed while the menu was opening: the package receiver drops its tile
+        }
     }
 
     private void addSettingsMenuRow(LinearLayout rows, PopupWindow popup, int title, Runnable action) {

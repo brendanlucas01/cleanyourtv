@@ -5,6 +5,9 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.TransitionDrawable;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -28,6 +31,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 /** Displays and rotates a theme's local wallpaper images while Home is visible. */
 final class WallpaperPlayer {
@@ -52,6 +56,10 @@ final class WallpaperPlayer {
     private boolean closed;
     private boolean loading;
     private String displayed = "";
+    /** scenic_home: told each picture shown, and pictures then cross-fade. */
+    private static final int FADE_MS = 1_200;
+    private Consumer<File> onShown;
+    private File shownFile;
     /** wallpaper_captions: the shown picture's name from wallpapers/captions.txt; null when off or there are none. */
     private final TextView caption;
     private final Map<String, String> names;
@@ -114,6 +122,7 @@ final class WallpaperPlayer {
             Bitmap bitmap = decode(first);
             if (bitmap != null) {
                 show(bitmap);
+                shownFile = first;
                 // The picture covers the whole screen: the root's plain colour under it is overdraw.
                 root.setBackground(null);
                 displayed = first.getName();
@@ -128,6 +137,12 @@ final class WallpaperPlayer {
             playable = playable();
             first = WallpaperRotation.pick(playable, previous, order, random);
         }
+    }
+
+    /** scenic_home: reports the picture on screen now and every later one, and cross-fades between them. */
+    void onShown(Consumer<File> listener) {
+        onShown = listener;
+        if (shownFile != null) listener.accept(shownFile);
     }
 
     void start() {
@@ -199,6 +214,8 @@ final class WallpaperPlayer {
                 }
                 show(bitmap);
                 displayed = next.getName();
+                shownFile = next;
+                if (onShown != null) onShown.accept(next);
                 showCaption(true);
                 long now = System.currentTimeMillis();
                 if ((!displayed.equals(previous) || changed == 0) && WallpaperRotation.clockSet(now)) {
@@ -292,8 +309,24 @@ final class WallpaperPlayer {
         current = bitmap;
         // The wallpaper covers the whole root; avoid drawing the fallback colour under it.
         root.setBackground(null);
+        if (onShown != null && old != null && old != bitmap) {
+            crossFade(old, bitmap);
+            return;
+        }
         image.setImageBitmap(bitmap);
         if (old != null && old != bitmap) image.postDelayed(old::recycle, 500);
+    }
+
+    /** Fades from one picture to the next, then drops the old one. */
+    private void crossFade(Bitmap old, Bitmap next) {
+        TransitionDrawable fade = new TransitionDrawable(new Drawable[] {
+                new BitmapDrawable(image.getResources(), old), new BitmapDrawable(image.getResources(), next)});
+        image.setImageDrawable(fade);
+        fade.startTransition(FADE_MS);
+        image.postDelayed(() -> {
+            if (current == next) image.setImageBitmap(next);   // the fade still draws the old one until here
+            old.recycle();
+        }, FADE_MS + 100L);
     }
 
     private Bitmap decode(File file) {

@@ -13,4 +13,7 @@
     <string name="dock_edit_pick_place">Escolha o lugar da dock para esta app e prima OK. Voltar para cancelar.</string>
     <string name="more_inputs">Mais entradas</string>
     <string name="game_live">Em direto</string>
+    <string name="rows_continue">Continuar a ver em %1$s</string>
+    <string name="rows_hint_continue">▾  Continuar a ver</string>
+    <string name="rows_suggested">Sugestões para si</string>
 </resources>

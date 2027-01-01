@@ -114,6 +114,8 @@
     <string name="library_remove_shortcut">Ana ekrandan kaldır</string>
     <string name="library_open">Aç</string>
     <string name="library_app_info">Uygulama bilgileri</string>
+    <string name="tile_uninstall">Uygulamayı kaldır</string>
+    <string name="tile_disable">Devre dışı bırak</string>
     <string name="library_save_failed">Kısayol kaydedilemedi</string>
     <string name="library_recent">Yeni · Ana ekrana ekle</string>
     <string name="library_hint_add">Ana ekrana eklemek için bas · Seçenekler için basılı tut</string>
@@ -151,4 +153,10 @@
     <string name="clock_format_system">Sistem</string>
     <string name="clock_format_12">12 saatlik</string>
     <string name="clock_format_24">24 saatlik</string>
+    <string name="rows_continue">%1$s: izlemeye devam et</string>
+    <string name="rows_recommended">%1$s: önerilenler</string>
+    <string name="rows_hint_continue">▾  İzlemeye devam et</string>
+    <string name="rows_hint_recommended">▾  Önerilenler</string>
+    <string name="rows_minutes_left">%1$d dk kaldı</string>
+    <string name="rows_suggested">Sizin için önerilenler</string>
 </resources>

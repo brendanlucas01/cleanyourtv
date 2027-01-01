@@ -61,6 +61,8 @@
     <string name="library_remove_shortcut">นำออกจากหน้าหลัก</string>
     <string name="library_open">เปิด</string>
     <string name="library_app_info">ข้อมูลแอป</string>
+    <string name="tile_uninstall">ถอนการติดตั้ง</string>
+    <string name="tile_disable">ปิดใช้</string>
     <string name="library_save_failed">บันทึกทางลัดไม่สำเร็จ</string>
     <string name="library_recent">ใหม่ · เพิ่มในหน้าหลัก</string>
     <string name="library_hint_add">กดเพื่อเพิ่มที่หน้าหลัก · กดค้างเพื่อดูตัวเลือก</string>
@@ -73,4 +75,10 @@
     <string name="clock_format_system">ระบบ</string>
     <string name="clock_format_12">12 ชั่วโมง</string>
     <string name="clock_format_24">24 ชั่วโมง</string>
+    <string name="rows_continue">ดูต่อใน %1$s</string>
+    <string name="rows_recommended">แนะนำใน %1$s</string>
+    <string name="rows_hint_continue">▾  ดูต่อ</string>
+    <string name="rows_hint_recommended">▾  แนะนำ</string>
+    <string name="rows_minutes_left">เหลืออีก %1$d นาที</string>
+    <string name="rows_suggested">แนะนำสำหรับคุณ</string>
 </resources>

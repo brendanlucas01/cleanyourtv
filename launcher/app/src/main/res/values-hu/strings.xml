@@ -105,6 +105,8 @@
     <string name="library_remove_shortcut">Eltávolítás a kezdőképernyőről</string>
     <string name="library_open">Megnyitás</string>
     <string name="library_app_info">Alkalmazásinfó</string>
+    <string name="tile_uninstall">Eltávolítás</string>
+    <string name="tile_disable">Letiltás</string>
     <string name="library_save_failed">A parancsikon mentése nem sikerült</string>
     <string name="library_recent">Új · Hozzáadás a kezdőképernyőhöz</string>
     <string name="library_hint_add">Nyomd meg a hozzáadáshoz · Tartsd nyomva a lehetőségekhez</string>
@@ -148,4 +150,10 @@
     <string name="clock_format_system">Rendszer</string>
     <string name="clock_format_12">12 órás</string>
     <string name="clock_format_24">24 órás</string>
+    <string name="rows_continue">%1$s: megtekintés folytatása</string>
+    <string name="rows_recommended">%1$s: ajánlott</string>
+    <string name="rows_hint_continue">▾  Megtekintés folytatása</string>
+    <string name="rows_hint_recommended">▾  Ajánlott</string>
+    <string name="rows_minutes_left">Még %1$d perc</string>
+    <string name="rows_suggested">Neked ajánlott</string>
 </resources>

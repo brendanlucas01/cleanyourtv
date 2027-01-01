@@ -117,6 +117,8 @@
     <string name="library_remove_shortcut">Remove from Home</string>
     <string name="library_open">Open</string>
     <string name="library_app_info">App info</string>
+    <string name="tile_uninstall">Uninstall</string>
+    <string name="tile_disable">Disable</string>
     <string name="library_save_failed">Could not save the shortcut</string>
     <string name="library_recent">New · Add to Home</string>
     <string name="library_hint_add">Press to add to Home · Hold for options</string>
@@ -160,4 +162,12 @@
     <string name="clock_format_system">System</string>
     <string name="clock_format_12">12-hour</string>
     <string name="clock_format_24">24-hour</string>
+    <string name="ram_pill" translatable="false">RAM %1$d%%</string>
+    <!-- scenic_home: the rows under an app. %1$s is the app's name, %1$d whole minutes. -->
+    <string name="rows_continue">Continue watching on %1$s</string>
+    <string name="rows_recommended">Recommended on %1$s</string>
+    <string name="rows_hint_continue">▾  Continue watching</string>
+    <string name="rows_hint_recommended">▾  Recommended</string>
+    <string name="rows_minutes_left">%1$d min left</string>
+    <string name="rows_suggested">Suggested for you</string>
 </resources>

@@ -29,6 +29,11 @@ final class MemInfo {
         return new long[]{Math.max(0, totalMb - availableMb), totalMb};
     }
 
+    /** The used share, 0 to 100, of a {used, total} pair from usedOfTotalMb. */
+    static int usedPercent(long[] usedOfTotal) {
+        return (int) Math.min(100, Math.round(usedOfTotal[0] * 100.0 / Math.max(1, usedOfTotal[1])));
+    }
+
     /** The kB figure of a "Name:   1234 kB" line, or -1. */
     private static long kb(String line) {
         String[] t = line.trim().split("\\s+");

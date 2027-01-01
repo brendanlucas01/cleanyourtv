@@ -99,6 +99,8 @@
     <string name="dock_edit_pick_place">בחרו מקום בשורת המועדפים לאפליקציה הזו ולחצו אישור. חזרה לביטול.</string>
     <string name="reorder">סידור אפליקציות</string>
     <string name="tile_move">העברה</string>
+    <string name="tile_uninstall">הסרת התקנה</string>
+    <string name="tile_disable">השבתה</string>
     <string name="reorder_hint">אישור מרים אפליקציה, החצים מזיזים אותה, חזרה מניחה אותה. חזרה שוב לסיום.</string>
     <string name="reorder_not_saved">לא ניתן לשמור את הסדר החדש</string>
     <string name="app_library">ספריית אפליקציות</string>
@@ -154,4 +156,10 @@
     <string name="clock_format_system">מערכת</string>
     <string name="clock_format_12">12 שעות</string>
     <string name="clock_format_24">24 שעות</string>
+    <string name="rows_continue">המשך צפייה ב-%1$s</string>
+    <string name="rows_recommended">מומלצים ב-%1$s</string>
+    <string name="rows_hint_continue">▾  המשך צפייה</string>
+    <string name="rows_hint_recommended">▾  מומלצים</string>
+    <string name="rows_minutes_left">נותרו %1$d דק׳</string>
+    <string name="rows_suggested">מומלץ עבורך</string>
 </resources>

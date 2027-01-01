@@ -845,6 +845,15 @@ final class Config {
     }
 
     /** Reads and parses the overlay; any problem means "no overlay", never a crash on the home screen. */
+    /** scenic_home: the resting clock and folded dock, and the rows under an app (ScenicHome). */
+    static boolean scenicHome(Context ctx) {
+        File dir = dir(ctx);
+        JSONObject json = readOverlay(ctx, dir != null ? new File(dir, FILE_NAME) : null,
+                Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState()));
+        boolean fallback = ctx.getResources().getBoolean(R.bool.scenic_home);
+        return json == null ? fallback : bool(json, "scenic_home", fallback);
+    }
+
     /**
      * The overlay, or before external storage is mounted, the copy kept from the last time it was read. Home can
      * start before the card is mounted (seen at every boot on a Xiaomi MiTV-MTEQ0), and without the copy it comes

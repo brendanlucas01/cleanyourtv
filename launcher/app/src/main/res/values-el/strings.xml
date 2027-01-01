@@ -114,6 +114,8 @@
     <string name="library_remove_shortcut">Αφαίρεση από την αρχική οθόνη</string>
     <string name="library_open">Άνοιγμα</string>
     <string name="library_app_info">Πληροφορίες εφαρμογής</string>
+    <string name="tile_uninstall">Απεγκατάσταση</string>
+    <string name="tile_disable">Απενεργοποίηση</string>
     <string name="library_save_failed">Δεν ήταν δυνατή η αποθήκευση της συντόμευσης</string>
     <string name="library_recent">Νέα · Προσθήκη στην αρχική οθόνη</string>
     <string name="library_hint_add">Πατήστε για προσθήκη στην αρχική οθόνη · Κρατήστε πατημένο για επιλογές</string>
@@ -151,4 +153,10 @@
     <string name="clock_format_system">Σύστημα</string>
     <string name="clock_format_12">12ωρη μορφή</string>
     <string name="clock_format_24">24ωρη μορφή</string>
+    <string name="rows_continue">Συνέχεια παρακολούθησης στο %1$s</string>
+    <string name="rows_recommended">Προτεινόμενα στο %1$s</string>
+    <string name="rows_hint_continue">▾  Συνέχεια παρακολούθησης</string>
+    <string name="rows_hint_recommended">▾  Προτεινόμενα</string>
+    <string name="rows_minutes_left">Απομένουν %1$d λεπτά</string>
+    <string name="rows_suggested">Προτάσεις για εσάς</string>
 </resources>

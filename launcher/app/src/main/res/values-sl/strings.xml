@@ -116,6 +116,8 @@
     <string name="library_remove_shortcut">Odstrani z začetnega zaslona</string>
     <string name="library_open">Odpri</string>
     <string name="library_app_info">Podatki o aplikaciji</string>
+    <string name="tile_uninstall">Odmesti</string>
+    <string name="tile_disable">Onemogoči</string>
     <string name="library_save_failed">Bližnjice ni bilo mogoče shraniti</string>
     <string name="library_recent">Novo · Dodaj na začetni zaslon</string>
     <string name="library_hint_add">Za dodajanje na začetni zaslon pritisnite OK. Za možnosti tipko pridržite.</string>
@@ -161,4 +163,10 @@
     <string name="clock_format_system">Sistemski</string>
     <string name="clock_format_12">12-urni</string>
     <string name="clock_format_24">24-urni</string>
+    <string name="rows_continue">%1$s: nadaljuj ogled</string>
+    <string name="rows_recommended">%1$s: priporočeno</string>
+    <string name="rows_hint_continue">▾  Nadaljuj ogled</string>
+    <string name="rows_hint_recommended">▾  Priporočeno</string>
+    <string name="rows_minutes_left">Še %1$d min</string>
+    <string name="rows_suggested">Predlogi za vas</string>
 </resources>

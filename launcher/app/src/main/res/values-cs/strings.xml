@@ -98,6 +98,8 @@
     <string name="library_remove_shortcut">Odebrat z domovské obrazovky</string>
     <string name="library_open">Otevřít</string>
     <string name="library_app_info">Informace o aplikaci</string>
+    <string name="tile_uninstall">Odinstalovat</string>
+    <string name="tile_disable">Deaktivovat</string>
     <string name="library_save_failed">Zástupce se nepodařilo uložit</string>
     <string name="library_recent">Nová · Přidat na domovskou obrazovku</string>
     <string name="library_hint_add">Stiskem přidáte na domovskou obrazovku · Podržením volby</string>
@@ -114,4 +116,10 @@
     <string name="clock_format_system">Systém</string>
     <string name="clock_format_12">12hodinové</string>
     <string name="clock_format_24">24hodinové</string>
+    <string name="rows_continue">%1$s: pokračovat ve sledování</string>
+    <string name="rows_recommended">%1$s: doporučeno</string>
+    <string name="rows_hint_continue">▾  Pokračovat ve sledování</string>
+    <string name="rows_hint_recommended">▾  Doporučeno</string>
+    <string name="rows_minutes_left">Zbývá %1$d min</string>
+    <string name="rows_suggested">Návrhy pro vás</string>
 </resources>

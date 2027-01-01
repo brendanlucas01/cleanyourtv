@@ -360,6 +360,10 @@
     <!-- With single_row, the band runs behind every app in the row, apps installed later included, instead of
          the dock apps only. Can also be set with "dock_band_all" in a theme. -->
     <bool name="dock_band_all">false</bool>
+    <!-- Home rests as a large clock over the wallpaper with a small dock; the first arrow or OK opens the dock, and
+         Down on an app shows what it shares (rows with posters need the separate Home rows app). Needs
+         single_row. false (the default) keeps Home as it is. Can also be set with "scenic_home" in a theme. -->
+    <bool name="scenic_home">false</bool>
     <!-- The dock band's padding equals the gap between its tiles on all four sides (as far as the grid's edges leave room),
          so its corners are concentric with the tiles' and the spacing reads even. false (the default) keeps the fixed
          14dp above and below, up to 22dp at the sides and 26dp corners. Can also be set with "dock_even_padding": true in a theme's config.json. -->
@@ -511,6 +515,11 @@
     <!-- One line under the clock: CPU, free memory and free storage. Off by default; a theme can set
          "show_stats": true. Nothing is read, and the clock does not move, while this is false. -->
     <bool name="show_stats">false</bool>
+
+    <!-- A top-bar pill with the RAM in use that opens the Capacity Stats add-on's panel:
+         CPU, RAM and storage dials over the open apps as bubbles to pop. Nothing is read while this is false, and
+         the pill stays hidden where the add-on is not installed or with top_menu on. -->
+    <bool name="show_ram_pill">true</bool>
 
     <!-- Each team's next game in the F1 panel's place under the clock, rotating with the theme's F1 weekend: the package
          of an add-on that publishes them (the Game Day add-on: io.github.justinnewman.gameday; contract in docs/modules.md).

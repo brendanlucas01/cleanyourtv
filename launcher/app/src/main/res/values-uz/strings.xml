@@ -96,6 +96,8 @@
     <string name="library_remove_shortcut">Bosh ekrandan olib tashlash</string>
     <string name="library_open">Ochish</string>
     <string name="library_app_info">Ilova haqida</string>
+    <string name="tile_uninstall">Oʻchirib tashlash</string>
+    <string name="tile_disable">Faolsizlantirish</string>
     <string name="library_save_failed">Yorliq saqlanmadi</string>
     <string name="library_recent">Yangi · Bosh ekranga qoʻshish</string>
     <string name="library_hint_add">Qoʻshish uchun bosing · Variantlar uchun bosib turing</string>
@@ -116,4 +118,10 @@
     <string name="clock_format_system">Tizim</string>
     <string name="clock_format_12">12 soatlik</string>
     <string name="clock_format_24">24 soatlik</string>
+    <string name="rows_continue">%1$s: tomoshani davom ettirish</string>
+    <string name="rows_recommended">%1$s: tavsiyalar</string>
+    <string name="rows_hint_continue">▾  Tomoshani davom ettirish</string>
+    <string name="rows_hint_recommended">▾  Tavsiyalar</string>
+    <string name="rows_minutes_left">%1$d daqiqa qoldi</string>
+    <string name="rows_suggested">Siz uchun tavsiyalar</string>
 </resources>

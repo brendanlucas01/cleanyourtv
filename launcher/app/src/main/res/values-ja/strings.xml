@@ -114,6 +114,8 @@
     <string name="library_remove_shortcut">ホームから削除</string>
     <string name="library_open">開く</string>
     <string name="library_app_info">アプリ情報</string>
+    <string name="tile_uninstall">アンインストール</string>
+    <string name="tile_disable">無効にする</string>
     <string name="library_save_failed">ショートカットを保存できませんでした</string>
     <string name="library_recent">新規 · ホームに追加</string>
     <string name="library_hint_add">押してホームに追加 · 長押しでオプション</string>
@@ -151,4 +153,10 @@
     <string name="clock_format_system">システム</string>
     <string name="clock_format_12">12時間表示</string>
     <string name="clock_format_24">24時間表示</string>
+    <string name="rows_continue">%1$sの続きを見る</string>
+    <string name="rows_recommended">%1$sのおすすめ</string>
+    <string name="rows_hint_continue">▾  続きを見る</string>
+    <string name="rows_hint_recommended">▾  おすすめ</string>
+    <string name="rows_minutes_left">残り%1$d分</string>
+    <string name="rows_suggested">あなたへのおすすめ</string>
 </resources>

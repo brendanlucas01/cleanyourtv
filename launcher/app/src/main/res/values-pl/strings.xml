@@ -101,6 +101,8 @@
     <string name="library_remove_shortcut">Usuń z ekranu głównego</string>
     <string name="library_open">Otwórz</string>
     <string name="library_app_info">Informacje o aplikacji</string>
+    <string name="tile_uninstall">Odinstaluj</string>
+    <string name="tile_disable">Wyłącz</string>
     <string name="library_save_failed">Nie udało się zapisać skrótu</string>
     <string name="library_recent">Nowa · Dodaj do ekranu głównego</string>
     <string name="library_hint_add">Naciśnij, aby dodać do ekranu · Przytrzymaj: opcje</string>
@@ -140,4 +142,10 @@
     <string name="clock_format_system">Systemowy</string>
     <string name="clock_format_12">12-godzinny</string>
     <string name="clock_format_24">24-godzinny</string>
+    <string name="rows_continue">%1$s: oglądaj dalej</string>
+    <string name="rows_recommended">%1$s: polecane</string>
+    <string name="rows_hint_continue">▾  Oglądaj dalej</string>
+    <string name="rows_hint_recommended">▾  Polecane</string>
+    <string name="rows_minutes_left">Zostało %1$d min</string>
+    <string name="rows_suggested">Sugestie dla Ciebie</string>
 </resources>
