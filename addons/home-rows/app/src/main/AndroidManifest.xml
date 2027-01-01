@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Poster pictures only, over https. The launcher itself has no network permission. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Read the rows other apps share with the home screen. Dangerous: granted once with pm grant. -->
+    <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA" />
+
+    <!-- android.resource:// posters live in the publishing app's resources (Android 11+ package visibility). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- No activity and no service: the launcher starts this app by asking its provider. Exported, and every
+         call is checked against the caller's signature (RowsProvider.requireSameSigner). -->
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name">
+        <provider
+            android:name=".RowsProvider"
+            android:authorities="io.github.cleanyourtv.homerows"
+            android:exported="true" />
+    </application>
+</manifest>
