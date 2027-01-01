@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panel_label">Aplicaciones abiertas</string>
+    <string name="panel_storage">Almacenamiento</string>
+    <string name="panel_pop_all">Cerrar todas</string>
+    <string name="panel_details">Detalles</string>
+    <string name="panel_scanning">Buscando aplicaciones abiertas…</string>
+    <string name="panel_clear">Todo despejado</string>
+    <string name="panel_count">%1$d abiertas</string>
+    <string name="panel_count_shown">%1$d de %2$d a la vista</string>
+    <string name="panel_many">%1$d aplicaciones</string>
+    <string name="panel_popped">Cerrado: %1$s · RAM libre +%2$d MB</string>
+    <string name="panel_popped_flat">Cerrado: %1$s · RAM libre sin cambios</string>
+    <string name="panel_still_running">Sigue en marcha: %1$s</string>
+    <string name="panel_refused">Android no dejó cerrar %1$s</string>
+</resources>

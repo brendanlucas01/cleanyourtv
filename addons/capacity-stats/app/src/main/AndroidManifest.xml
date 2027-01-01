@@ -5,6 +5,7 @@
     <queries>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.HOME" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
     </queries>
 
     <uses-feature android:name="android.software.leanback" android:required="true" />
@@ -15,6 +16,15 @@
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.gathin.tvhome.category.DOCK_CARD" /></intent-filter>
             <meta-data android:name="com.gathin.tvhome.card" android:resource="@xml/module_card" />
+        </activity>
+        <!-- The drop-down panel the launcher's RAM pill opens: see-through, so the home screen stays behind it. -->
+        <activity android:name=".PanelActivity" android:exported="true" android:label="@string/panel_label"
+            android:theme="@style/Panel" android:taskAffinity=""
+            android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="com.lionlev.tv.capacity.PANEL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
     </application>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drop-down panel the launcher's RAM pill opens. -->
+<resources>
+    <string name="panel_label">Open apps</string>
+    <string name="panel_cpu" translatable="false">CPU</string>
+    <string name="panel_ram" translatable="false">RAM</string>
+    <string name="panel_storage">Storage</string>
+    <string name="panel_pop_all">Pop all</string>
+    <string name="panel_details">Details</string>
+    <string name="panel_scanning">Looking for open apps…</string>
+    <string name="panel_clear">All clear</string>
+    <string name="panel_count">%1$d open</string>
+    <string name="panel_count_shown">%1$d of %2$d shown</string>
+    <string name="panel_size" translatable="false">%1$d MB</string>
+    <string name="panel_many">%1$d apps</string>
+    <string name="panel_popped">Popped %1$s · free RAM +%2$d MB</string>
+    <string name="panel_popped_flat">Popped %1$s · free RAM unchanged</string>
+    <string name="panel_still_running">Still running: %1$s</string>
+    <string name="panel_refused">Android refused to close %1$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panel_label">אפליקציות פתוחות</string>
+    <string name="panel_storage">אחסון</string>
+    <string name="panel_pop_all">סגירת הכול</string>
+    <string name="panel_details">פרטים</string>
+    <string name="panel_scanning">מחפש אפליקציות פתוחות…</string>
+    <string name="panel_clear">הכול נקי</string>
+    <string name="panel_count">%1$d פתוחות</string>
+    <string name="panel_count_shown">מוצגות %1$d מתוך %2$d</string>
+    <string name="panel_many">%1$d אפליקציות</string>
+    <string name="panel_popped">נסגר: %1$s · זיכרון פנוי +%2$d MB</string>
+    <string name="panel_popped_flat">נסגר: %1$s · זיכרון פנוי ללא שינוי</string>
+    <string name="panel_still_running">עדיין פועל: %1$s</string>
+    <string name="panel_refused">Android לא אפשר לסגור את %1$s</string>
+</resources>

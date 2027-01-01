@@ -25,6 +25,20 @@ PSS, percentage and age, after the measured rows. They are not presented as zero
 CPU hardware identity is separate from utilization: on the TCL tested here Android blocks the
 global CPU counters for ordinary apps, so the monitor does not display a fabricated percentage.
 
+## Panel
+
+A small card over the home screen, opened by the launcher's RAM pill (`show_ram_pill` in the launcher's
+`config.xml`) or by the `com.lionlev.tv.capacity.PANEL` intent. It has CPU, RAM and storage dials over the open
+apps, one bubble each, sized by the memory the app holds. OK on a bubble pops it: the same background-kill
+request as below. **Pop all** pops every bubble, **Details** opens the monitor, Back closes the panel. In English, Spanish, Italian and Hebrew.
+
+After the pops it says how much more RAM is free than before, or that it is unchanged, and names any popped
+app that is still running. A CPU dial with a dash means the firmware lets apps read no CPU counter. Bubbles
+need the two diagnostic grants below; the dials do not. Exceptions apply. Home and the platform's and TV maker's
+apps never get a bubble, but preinstalled streaming apps do. Nothing is popped while audio is playing.
+On Android 14+ a bubble opens the app's settings page instead. The dials refresh every two seconds while the
+panel is open; nothing runs once it closes.
+
 ## Close background apps
 
 **Close background apps** takes a fresh diagnostic snapshot and lists enabled TV apps with a
@@ -45,7 +59,8 @@ the monitor until Android collects new ones.
 **Exceptions** lists the currently resident TV apps and stores checked apps locally. Existing
 exceptions remain saved when their app exits. Excepted apps stay visible with an exception label
 but cannot be selected for closure. This does not prevent Android from reclaiming their memory.
-Home, the monitor itself, Android/TCL/launcher/Cast infrastructure and Tatami stay visible with a
+Home, the monitor itself, Android, TV-maker (TCL, Hisense, Jamdeo, MediaTek, MStar), launcher, Google TV
+service and Cast packages and Tatami stay visible with a
 protected label and cannot be selected. Preinstalled streaming apps such as YouTube can use the
 manual Settings route; direct requests remain restricted to non-system apps. A fresh snapshot is
 also checked before requesting closure or opening app details. Cleanup is blocked while audio playback is detected; that check cannot identify
@@ -105,3 +120,5 @@ reopening Weather worked. The public API request was rejected by this firmware a
 Version 1.3: 16 JVM tests, lintRelease (zero errors) and assembleRelease pass. On the TCL verified
 button/process/list focus, row-1 entry, Home shown as protected, YouTube shown after opening and
 omitted after a manual Settings force-stop. The picker uses a fresh running-process snapshot.
+
+Version 1.4 (the panel): JVM tests, lintRelease (zero errors) and assembleRelease pass. Installed on a Hisense HiSmartTV A4, Android TV 9; little tested there.
